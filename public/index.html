@@ -257,7 +257,7 @@ function showLogin(msg = '') {
     try { await store.signInWith(kind) }
     catch (err) {
       const c = String(err?.code || '');
-      $('lm').textContent = /popup-closed|cancelled-popup/.test(c) ? '' : /popup-blocked/.test(c) ? 'Your browser blocked the sign-in window. Allow pop-ups for this site and try again.' : /account-exists-with-different-credential/.test(c) ? 'That email already signs in a different way. Use the email and password below (or the other button).' : /unauthorized-domain/.test(c) ? 'This web address isn’t approved for sign-in yet. Add it under Firebase → Authentication → Settings → Authorized domains.' : /operation-not-allowed/.test(c) ? 'That sign-in option isn’t turned on in Firebase yet.' : /network/.test(c) ? 'No internet connection. Check Wi-Fi and try again.' : 'Couldn’t sign in. Try again.';
+      $('lm').textContent = /popup-closed|cancelled-popup/.test(c) ? '' : /popup-blocked/.test(c) ? 'Your browser blocked the sign-in window. Allow pop-ups for this site and try again.' : /account-exists-with-different-credential/.test(c) ? 'That email already signs in a different way. Use the email and password below (or the other button).' : /unauthorized-domain/.test(c) ? 'This web address isn’t approved for sign-in yet. Add it under Firebase → Authentication → Settings → Authorized domains.' : /operation-not-allowed/.test(c) ? 'That sign-in option isn’t turned on in Firebase yet.' : /network/.test(c) ? 'No internet connection. Check Wi-Fi and try again.' : 'Couldn’t sign in. Try again. (' + (c || err?.message || 'unknown error') + ')'; console.error(err);
     }
     b.disabled = false; b.lastChild.textContent = label;
   };
