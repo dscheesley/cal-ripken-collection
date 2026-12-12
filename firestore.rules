@@ -1,0 +1,29 @@
+rules_version = '2';
+
+// Only the people listed here can see or change the collection.
+// Replace the two example addresses with your email and your dad's email
+// (lowercase), then publish these rules in the Firebase console.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function family() {
+      return request.auth != null
+        && request.auth.token.email.lower() in [
+          "you@example.com",
+          "dad@example.com"
+        ];
+    }
+
+    match /cards/{cardId} {
+      allow read, write: if family();
+    }
+
+    match /photos/{cardId} {
+      allow read, write: if family();
+    }
+
+    match /meta/{docId} {
+      allow read, write: if family();
+    }
+  }
+}
