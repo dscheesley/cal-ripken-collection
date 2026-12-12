@@ -4,7 +4,14 @@
 //  changes are only saved on the device you're using.
 // ─────────────────────────────────────────────────────────────
 
-export const firebaseConfig = null;
+export const firebaseConfig = const firebaseConfig = {
+  apiKey: "AIzaSyAsRadR0v-d281vURiSxm1mdIM52l0m7bQ",
+  authDomain: "cal-ripken-collection.firebaseapp.com",
+  projectId: "cal-ripken-collection",
+  storageBucket: "cal-ripken-collection.firebasestorage.app",
+  messagingSenderId: "267927268638",
+  appId: "1:267927268638:web:940eebed33d2573f032d0f"
+};
 
 // When you have them, it will look like this (with your own values):
 //
