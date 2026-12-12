@@ -4,7 +4,7 @@
 //  changes are only saved on the device you're using.
 // ─────────────────────────────────────────────────────────────
 
-export const firebaseConfig = const firebaseConfig = {
+export const firebaseConfig = {
   apiKey: "AIzaSyAsRadR0v-d281vURiSxm1mdIM52l0m7bQ",
   authDomain: "cal-ripken-collection.firebaseapp.com",
   projectId: "cal-ripken-collection",
