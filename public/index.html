@@ -48,6 +48,13 @@ main{padding:4px max(16px,env(safe-area-inset-left)) calc(60px + env(safe-area-i
 .pk .memo{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:4px;font-size:15px;font-style:italic;color:var(--soft)}
 .pk.have{border:2px solid var(--or);box-shadow:0 3px 0 var(--or)}.pk.have .num{background:var(--or);color:#fff}.pk.have .st{color:var(--or)}
 .pk.ph{padding-right:80px}.pk .th{position:absolute;right:10px;top:10px;width:58px;height:80px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+/* silver label number, styled like the sticker on the holder */
+.pk.lab{padding-right:80px}
+.pk .tag{position:absolute;right:10px;top:10px;width:58px;height:24px;display:grid;place-items:center;border-radius:5px;border:1px solid #8f949a;background:linear-gradient(135deg,#f4f5f6,#c3c7cb 45%,#eceef0 60%,#b4b9be);color:#111;font:700 15px/1 Arial,Helvetica,sans-serif;letter-spacing:.5px}
+.pk .tag.bad{background:#c0392b;border-color:#8e2a1f;color:#fff}
+.f.bad{border-color:#c0392b}
+.dupe{margin-top:14px;padding:14px;border-radius:14px;border:2px solid #c0392b;background:var(--card)}.dupe p{margin:0 0 10px}.dupe .btn{background:#c0392b}
+.pk.lab.ph{min-height:130px}.pk.lab .th{top:40px}
 .empty{color:var(--soft);padding:30px 0}
 .note{font-size:14px;color:var(--soft);margin-top:28px}
 /* bottom sheet */
@@ -66,6 +73,7 @@ main{padding:4px max(16px,env(safe-area-inset-left)) calc(60px + env(safe-area-i
 label{display:block;margin:16px 0 6px;font-weight:600}
 .f,textarea{width:100%;min-height:52px;font-size:18px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg)}
 textarea{min-height:120px}
+.lbl{display:flex;gap:10px}.lbl .f{flex:1}.lbl .btn{flex:none}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
 .btn{min-height:54px;padding:0 24px;border-radius:27px;border:0;font-weight:600;background:var(--or);color:#fff;flex:1 1 auto}
@@ -88,9 +96,22 @@ textarea{min-height:120px}
 .login .sso svg{width:22px;height:22px;flex:none}.login .sso:disabled{opacity:.6}
 .login .or{display:flex;align-items:center;gap:10px;color:#999;font-size:14px;margin:14px 0 6px}.login .or::before,.login .or::after{content:"";flex:1;border-top:1px solid #444}
 .login .stripe{height:8px;background:var(--or);border-radius:4px;width:80px;margin-bottom:22px}
+/* dashboard: one orange for "done", paler steps for less certain */
+:root{--s2:light-dark(#f3a87f,#8f4220);--s3:light-dark(#cfc6bc,#55504b)}
+.dg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px}
+.dm{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:10px}.dg{margin-top:8px}.dg .dm{margin-top:0}
+.dm h3{margin:0;font-size:17px;line-height:1.25}.dn{margin:6px 0 0;font-size:16px;color:var(--soft)}
+.dv{display:flex;align-items:baseline;gap:6px;margin:6px 0 10px;font-weight:600;font-size:38px;line-height:1}.dv small{font-size:17px;color:var(--soft);font-weight:400}.dv span{margin-left:auto;font-size:20px}
+.mt{display:block;height:12px;border-radius:4px;background:var(--orl);overflow:hidden}.mt i{display:block;height:100%;background:var(--or);border-radius:0 4px 4px 0}
+.dg button{margin-top:8px;min-height:44px;padding:0;border:0;background:none;color:var(--ink);text-decoration:underline;font-size:16px}
+.sb{display:flex;gap:2px;height:22px;margin:14px 0 6px;border-radius:4px;overflow:hidden}
+.s-full{background:var(--or)}.s-part{background:var(--s2)}.s-list{background:var(--s3)}
+.lv{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:6px 0;border:0;border-top:1px solid var(--line);background:none;text-align:left}.lv>i{width:16px;height:16px;border-radius:4px;flex:none}.lv span{flex:1}.lv small{display:block;font-size:15px;color:var(--soft)}
+.lv em,.yrow em{font-style:normal;font-variant-numeric:tabular-nums}
+.yrow{display:grid;grid-template-columns:48px 1fr 80px;align-items:center;gap:10px;width:100%;min-height:44px;padding:0;border:0;background:none;text-align:left}.yrow em{text-align:right;font-size:16px}
 /* tabs + timeline */
 .tabs{display:flex;gap:6px;margin-top:12px}
-.tabs button{flex:1;min-height:46px;border-radius:12px;border:2px solid #444;background:transparent;color:#ddd;font-weight:600;font-size:17px}
+.tabs button{flex:1 1 auto;padding:0 8px;min-height:46px;border-radius:12px;border:2px solid #444;background:transparent;color:#ddd;font-weight:600;font-size:17px}
 .tabs button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#fff}
 .tl{list-style:none;margin:0;padding:18px 0 0;position:relative}
 .tl::before{content:"";position:absolute;left:11px;top:24px;bottom:0;width:4px;background:var(--line);border-radius:2px}
@@ -116,6 +137,10 @@ textarea{min-height:120px}
 .clip small{display:block;color:#bbb;font-size:14px}
 .vid{position:relative;margin-top:10px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.shot{display:block;margin-top:12px;max-width:640px}
+.shot img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+.imp{max-width:1240px;margin:14px 16px 0;padding:16px;border-radius:14px;border:2px solid var(--or);background:var(--card)}
+.imp h2{margin:0 0 4px;font-size:22px}.imp p{margin:0}
 .evc{margin-top:12px}
 .cg{font-size:14px;color:var(--soft);margin:0 0 4px}
 .pickl{display:grid;gap:8px;margin-top:10px}
@@ -140,12 +165,14 @@ const $ = id => document.getElementById(id);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const isImg = s => typeof s === 'string' && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(s);
 const MAIN = new Set(['Topps', 'Topps Traded']);
-const isTopps = c => /^topps\b/i.test(String(c.s || ''));
+// Bowman and O-Pee-Chee count as Topps, the way Dad's checklist has them.
+const isTopps = c => /^(topps|bowman|o-pee-chee)\b/i.test(String(c.s || ''));
 const inScope = c => scope === 'all' || (scope === 'topps' ? isTopps(c) : !isTopps(c));
 // Ripken broke Gehrig's 2,130 with game 2,131 on Sept 6, 1995. Cards dated 1995 or earlier count as "before".
 const RECORD_YEAR = 1995;
+const DAD_V = 2; // latest batch in dad-checklist.json
 const inEra = c => era === 'any' || (era === 'before' ? c.y <= RECORD_YEAR : c.y > RECORD_YEAR);
-let unpicks = null, picks = {}, tab = 'cards', era = 'any', loginMsg = '', store, me = null, cards = [], scope = 'all', view = 'all', q = '', open = null, adding = false, rmArm = false, unwatch = null;
+let unpicks = null, picks = {}, tab = 'cards', era = 'any', loginMsg = '', store, me = null, cards = [], scope = 'all', view = 'all', lbl = 'any', q = '', open = null, adding = false, rmArm = false, unwatch = null;
 
 function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.k); toast.k = setTimeout(() => t.classList.remove('on'), 2400); }
 const who = e => e ? (names?.[e.toLowerCase()] || e.split('@')[0]) : '';
@@ -156,6 +183,9 @@ const EVENTS = [
   { k: 'roy', c: '83-163', d: '1982', y: 1982, t: 'AL Rookie of the Year', x: 'A first full season good enough to win the league’s top rookie award.' },
   { k: 'mvp83', c: '84-490', d: 'October 1983', y: 1983, t: 'MVP and World Series champs', x: 'Named AL MVP, then caught the final out of the World Series on October 16 — Baltimore’s third title.' },
   { k: 'mvp91', c: '92-40', d: 'July 1991', y: 1991, t: 'A second MVP season', x: 'Won the Home Run Derby, All-Star Game MVP, a Gold Glove, a Silver Slugger, and his second AL MVP.' },
+  { k: 'dadlist', d: 'The mid-1990s', y: 1994, t: 'Dad’s checklist', key: true,
+    x: 'After many trips to baseball card shows, Dad made a checklist of our Ripken cards on our very first computer, in Maryland, and printed it on an old dot-matrix printer. Later years were added by hand.',
+    img: 'dads-checklist.jpg', alt: 'Dad’s dot-matrix checklist of Ripken cards, on top of a handwritten 1998 list and later printed pages' },
   { k: 'tie', c: '95-5T', d: 'Sept. 5, 1995', y: 1995, t: 'Game 2,130: tying the Iron Horse', x: 'Matched Lou Gehrig’s record of 2,130 straight games, set in 1939.' },
   { k: 'break', c: '96-96', d: 'Sept. 6, 1995', y: 1995, t: 'Game 2,131: breaking the unbreakable', x: 'Broke Gehrig’s record at Camden Yards, homered in the game, and took his famous lap around the ballpark.', key: true,
     v: [{ yt: 'Xu03d9IPG9A', label: 'Game 2,131 — Cal Ripken Jr. makes history', by: 'Baltimore Orioles' }, { yt: 'dEAOQc7hWIA', label: 'Cal speaks to the crowd after the game', by: 'MLB' }],
@@ -209,7 +239,16 @@ async function cloudStore() {
     photos: async id => { const d = await F.getDoc(F.doc(db, 'photos', id)); return d.exists() ? d.data() : {}; },
     savePhoto: (id, side, data) => F.setDoc(F.doc(db, 'photos', id), { [side]: data }, { merge: true }),
     watchPicks: cb => F.onSnapshot(F.doc(db, 'meta', 'timeline'), d => cb(d.exists() ? (d.data().picks || {}) : {}), () => {}),
-    savePick: (k, id) => F.setDoc(F.doc(db, 'meta', 'timeline'), { picks: { [k]: id } }, { merge: true })
+    savePick: (k, id) => F.setDoc(F.doc(db, 'meta', 'timeline'), { picks: { [k]: id } }, { merge: true }),
+    imported: async () => { const d = await F.getDoc(F.doc(db, 'meta', 'imports')); return d.exists() ? Number(d.data().dadChecklist || 0) : 0 },
+    async runImport(ops) {
+      for (let i = 0; i < ops.length; i += 400) {
+        const b = F.writeBatch(db);
+        ops.slice(i, i + 400).forEach(o => b.set(F.doc(db, 'cards', o.id), { ...o.data, by: me.email, at: F.serverTimestamp() }, { merge: true }));
+        await b.commit();
+      }
+      await F.setDoc(F.doc(db, 'meta', 'imports'), { dadChecklist: DAD_V }, { merge: true });
+    }
   };
 }
 function demoStore() {
@@ -227,6 +266,11 @@ function demoStore() {
     async remove(id) { data = data.filter(c => c.id !== id); const p = load(P) || {}; delete p[id]; keep(P, p); emit() },
     async photos(id) { return (load(P) || {})[id] || {} },
     async savePhoto(id, side, v) { const p = load(P) || {}; p[id] = { ...(p[id] || {}), [side]: v }; keep(P, p) },
+    imported: async () => Number(load('ripken-demo-import') || 0),
+    async runImport(ops) {
+      ops.forEach(o => { const i = data.findIndex(c => c.id === o.id), row = { ...(data[i] || { id: o.id }), ...o.data, by: 'demo', at: Date.now() }; if (i < 0) data.push(row); else data[i] = row });
+      keep('ripken-demo-import', DAD_V); emit();
+    },
     watchPicks: cb => { cb(load('ripken-demo-picks') || {}); return () => {} },
     async savePick(k, id) { const p = load('ripken-demo-picks') || {}; p[k] = id; keep('ripken-demo-picks', p); picks = p; if (tab === 'time') drawTimeline() }
   };
@@ -273,14 +317,15 @@ function showLogin(msg = '') {
 function shell() {
   $('app').innerHTML = `<header class="top"><div class="tr"><h1>Our Ripken Cards</h1>${store.demo ? '' : '<button class="out" id="so">Sign out</button>'}</div>
   <div class="score"><div class="big" id="cnt">0<small> of 0</small></div><div class="bar" aria-hidden="true"><i id="bar"></i></div></div>
-  <div class="tabs" role="group" aria-label="View"><button data-tab="cards" aria-pressed="true">Cards</button><button data-tab="time" aria-pressed="false">Timeline</button></div></header>
+  <div class="tabs" role="group" aria-label="View"><button data-tab="cards" aria-pressed="true">Cards</button><button data-tab="time" aria-pressed="false">Timeline</button><button data-tab="dash" aria-pressed="false">Dashboard</button></div></header>
   ${store.demo ? '<div class="demo"><b>Demo mode.</b> Changes save only on this device. Finish the setup steps to share it with Dad.</div>' : ''}
   <div class="tools" id="tools">
     <div class="seg" role="group" aria-label="Which cards">${[['all', 'All'], ['topps', 'Topps'], ['other', 'Non-Topps'], ['have', 'We have'], ['need', 'Still need']].map(([k, l]) => `<button class="chip" data-f="${k}">${l}</button>`).join('')}<button class="chip add" id="addb">+ Add</button></div>
-    <div class="seg" role="group" aria-label="When">${[['before', 'Before 2,131'], ['after', 'After 2,131']].map(([k, l]) => `<button class="chip" data-e="${k}">${l}</button>`).join('')}</div>
-    <div class="srch"><input id="qs" type="search" placeholder="Search: 1987, 784, Finest…" aria-label="Search cards" enterkeyhint="search"></div>
+    <div class="seg" role="group" aria-label="When and labels"><button class="chip" id="dchip" data-l="off" aria-pressed="true" hidden></button>${[['before', 'Before 2,131'], ['after', 'After 2,131']].map(([k, l]) => `<button class="chip" data-e="${k}">${l}</button>`).join('')}${[['yes', 'Labelled'], ['no', 'Not labelled']].map(([k, l]) => `<button class="chip" data-l="${k}">${l}</button>`).join('')}</div>
+    <div class="srch"><input id="qs" type="search" placeholder="Search: 1987, Finest, label 0147…" aria-label="Search cards" enterkeyhint="search"></div>
   </div>
-  <main id="list"></main><main id="tl" hidden></main>`;
+  <div class="imp" id="imp" hidden></div>
+  <main id="list"></main><main id="tl" hidden></main><main id="ds" hidden></main>`;
   if ($('so')) $('so').onclick = () => store.signOut();
   $('qs').addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); drawList() });
 }
@@ -288,44 +333,126 @@ function filt() {
   return cards.filter(c => {
     if (!inScope(c)) return false;
     if (!inEra(c)) return false;
+    if (!inLabel(c)) return false;
     if (view === 'have' && !c.have) return false;
     if (view === 'need' && c.have) return false;
-    if (q) { const hay = `${c.y} ${c.s} #${c.n} ${c.n} ${c.d} ${c.note || ''}`.toLowerCase(); if (!q.split(/\s+/).every(w => hay.includes(w))) return false }
+    const lq = q.match(/^(?:label\s*#?\s*(\d{1,4})|(0\d{3}))$/); if (lq) return c.label === (lq[1] || lq[2]).padStart(4, '0');
+    if (q) { const hay = `${c.y} ${c.s} #${c.n} ${c.n} ${c.d} ${c.note || ''} ${c.label || ''}`.toLowerCase(); if (!q.split(/\s+/).every(w => hay.includes(w))) return false }
     return true;
   });
 }
-const tile = c => `<button class="pk${c.have ? ' have' : ''}${isImg(c.thumb) ? ' ph' : ''}" data-id="${esc(c.id)}"><span class="num">#${esc(c.n)}</span><span class="st">${c.have ? '✓ Got' : 'Need'}</span>${isImg(c.thumb) ? `<img class="th" src="${c.thumb}" alt="">` : ''}
+const tile = c => `<button class="pk${c.have ? ' have' : ''}${isImg(c.thumb) ? ' ph' : ''}${c.label ? ' lab' : ''}" data-id="${esc(c.id)}"><span class="num">#${esc(c.n)}</span><span class="st">${c.have ? '✓ Got' : 'Need'}</span>${c.label ? `<span class="tag${dups.has(c.label) ? ' bad' : ''}" role="img" aria-label="Label ${esc(c.label)}${dups.has(c.label) ? ', used on more than one card' : ''}">${esc(c.label)}</span>` : ''}${isImg(c.thumb) ? `<img class="th" src="${c.thumb}" alt="">` : ''}
     <b>${esc(c.d)}</b><span class="set">${esc(c.y)} ${esc(c.s)}</span>${c.note ? `<span class="memo">“${esc(c.note)}”</span>` : ''}</button>`;
+// Label numbers match the 0001-2000 sticker roll, so they are always stored as 4 digits.
+const labelOf = v => { const d = String(v ?? '').replace(/^\s*#/, '').trim(); return d === '' ? '' : /^\d{1,4}$/.test(d) && +d > 0 ? d.padStart(4, '0') : null };
+const dupLabels = () => { const n = {}; cards.forEach(c => { if (c.label) n[c.label] = (n[c.label] || 0) + 1 }); return new Set(Object.keys(n).filter(k => n[k] > 1)) };
+let dups = new Set();
+// How sure are we that a checked-off card is really here? A photo and a label both mean someone had it in hand.
+const hasPhoto = c => isImg(c.thumb);
+const DASH = {
+  full: ['Confirmed', c => c.have && hasPhoto(c) && !!c.label],
+  part: ['Partly confirmed', c => c.have && hasPhoto(c) !== !!c.label],
+  list: ['Checked off only', c => c.have && !hasPhoto(c) && !c.label],
+  nophoto: ['Have, no photo', c => c.have && !hasPhoto(c)],
+  nolabel: ['Have, no label', c => c.have && !c.label]
+};
+const inLabel = c => lbl === 'any' || (DASH[lbl] ? DASH[lbl][1](c) : lbl === 'yes' ? !!c.label : lbl === 'no' ? !c.label : dups.has(c.label));
+// Why this label can't go on this card, or '' if it can.
+function labelError(id, v) {
+  const l = labelOf(v); if (l === null) return 'Use a number from 1 to 9999.';
+  const d = l && cards.filter(x => x.id !== id && x.label === l);
+  return d && d.length ? `Label ${l} is already on ${d.map(x => `${x.y} ${x.s} #${x.n} (${x.d})`).join(' and ')}.` : '';
+}
+function showLabelError(id) { const e = labelError(id, $('lb-n').value); $('lb-h').textContent = e; $('lb-n').classList.toggle('bad', !!e); $('lb-n').setAttribute('aria-invalid', !!e); return e }
+const nextLabel = () => String(Math.max(0, ...cards.map(c => +c.label || 0)) + 1).padStart(4, '0');
 const evCard = e => cards.find(c => c.id === (picks[e.k] || e.c));
 function drawList() {
-  const pool = cards.filter(c => inScope(c) && inEra(c));
+  dups = dupLabels(); if (lbl === 'dup' && !dups.size) lbl = 'any';
+  const pool = tab === 'cards' ? cards.filter(c => inScope(c) && inEra(c)) : cards; // the other tabs cover the whole collection
   const have = pool.filter(c => c.have).length;
   $('cnt').innerHTML = `${have}<small> of ${pool.length}</small>`;
   $('bar').style.width = (pool.length ? Math.round(have / pool.length * 100) : 0) + '%';
-  document.querySelectorAll('[data-f]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.f === 'topps' || b.dataset.f === 'other') ? scope === b.dataset.f : b.dataset.f === 'all' ? (scope === 'all' && view === 'all' && era === 'any') : view === b.dataset.f));
+  document.querySelectorAll('[data-f]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.f === 'topps' || b.dataset.f === 'other') ? scope === b.dataset.f : b.dataset.f === 'all' ? (scope === 'all' && view === 'all' && era === 'any' && lbl === 'any') : view === b.dataset.f));
   document.querySelectorAll('[data-e]').forEach(b => b.setAttribute('aria-pressed', era === b.dataset.e));
+  $('dchip').hidden = !DASH[lbl]; if (DASH[lbl]) $('dchip').textContent = DASH[lbl][0] + ' ✕';
+  document.querySelectorAll('[data-l]:not(#dchip)').forEach(b => b.setAttribute('aria-pressed', lbl === b.dataset.l));
   const list = filt(), years = [...new Set(list.map(c => c.y))];
   $('list').innerHTML = years.length ? years.map(y => `<section><h2 class="yr">${esc(y)}</h2><div class="grid">${list.filter(c => c.y === y).map(c => `
     ${tile(c)}`).join('')}</div></section>`).join('')
     : `<p class="empty">${!cards.length ? 'Loading the cards…' : scope === 'other' && !cards.some(c => !isTopps(c)) ? 'No non-Topps cards yet. Tap “+ Add” to add a Donruss, Fleer, Upper Deck or any other card.' : 'No cards match.'}</p>`;
-  if (years.length) $('list').insertAdjacentHTML('beforeend', '<p class="note">Topps cards from collector checklists, 1982–2001. It isn’t every card ever made — tap “+ Add” for any that are missing.</p>');
+  if (dups.size) $('list').insertAdjacentHTML('afterbegin', `<div class="dupe" role="alert"><p><b>${dups.size === 1 ? 'A label number is' : dups.size + ' label numbers are'} on more than one card:</b> ${[...dups].sort().slice(0, 12).map(esc).join(', ')}${dups.size > 12 ? '…' : ''}</p><button class="btn sm" data-l="${lbl === 'dup' ? 'dup-off' : 'dup'}">${lbl === 'dup' ? 'Show all cards' : 'Show those cards'}</button></div>`);
+  if (years.length) $('list').insertAdjacentHTML('beforeend', '<p class="note">Topps cards from collector checklists and Dad’s own list. It isn’t every card ever made — tap “+ Add” for any that are missing.</p>');
 }
 function showTab(v) {
   tab = v; document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === v));
-  $('tools').hidden = $('list').hidden = v !== 'cards'; $('tl').hidden = v !== 'time';
-  if (v === 'time') drawTimeline(); window.scrollTo(0, 0);
+  $('tools').hidden = $('list').hidden = v !== 'cards'; drawImport(); $('tl').hidden = v !== 'time';
+  $('ds').hidden = v !== 'dash'; drawList();
+  if (v === 'time') drawTimeline(); if (v === 'dash') drawDash(); window.scrollTo(0, 0);
 }
 function drawTimeline() {
   $('tl').innerHTML = `<ol class="tl">${EVENTS.map((e, i) => {
     const n = cards.filter(c => c.y === e.y).length;
-    return `<li class="ev${e.key ? ' key' : ''}"><div class="dt">${esc(e.d)}</div><h3>${esc(e.t)}</h3><p>${esc(e.x)}</p>
+    return `<li class="ev${e.key ? ' key' : ''}"><div class="dt">${esc(e.d)}</div><h3>${esc(e.t)}</h3><p>${esc(e.x)}</p>${e.img ? `<a class="shot" href="${esc(e.img)}" target="_blank" rel="noopener"><img src="${esc(e.img)}" alt="${esc(e.alt)}" width="1800" height="1355" loading="lazy"></a>` : ''}
     ${(() => { const c = evCard(e); return `<div class="evc">${c ? `<p class="cg">The card for this moment</p>${tile(c)}` : ''}<div class="evl"><button data-pick="${esc(e.k)}">${c ? 'Change card' : 'Pick a card'}</button></div></div>` })()}
     ${(e.v || []).map((v, j) => `<div id="v-${i}-${j}"><button class="clip" data-play="${i}-${j}"><span class="pl" aria-hidden="true">▶</span><span>${esc(v.label)}<small>${esc(v.by)} · tap to watch full screen</small></span></button></div>`).join('')}
     <div class="evl">${n ? `<button data-yr="${e.y}">See our ${e.y} cards (${n})</button>` : ''}${e.m ? `<a href="${esc(e.m)}" target="_blank" rel="noopener">More on MLB.com ↗</a>` : ''}</div></li>`;
   }).join('')}</ol><p class="note">Clips are official MLB, Orioles and Hall of Fame videos on YouTube. If one won’t play here, it will open on YouTube.</p>`;
 }
+/* ---------- dashboard ---------- */
+// Never round up to 100% or down to 0% when that isn't quite true.
+const pct = (a, b) => { if (!b || !a) return '0%'; if (a === b) return '100%'; const p = a / b * 100; return p < 1 ? '<1%' : Math.min(99, Math.round(p)) + '%' };
+const wide = (a, b) => (b ? a / b * 100 : 0).toFixed(2) + '%';
+function drawDash() {
+  if (!cards.length) { $('ds').innerHTML = '<p class="empty">Loading the cards…</p>'; return }
+  const have = cards.filter(c => c.have), H = have.length, n = k => cards.filter(DASH[k][1]).length;
+  const lab = H - n('nolabel'), pho = H - n('nophoto');
+  const meter = (t, a, b, sub, attr, go) => `<section class="dm"><h3>${t}</h3><p class="dv">${a}<small> of ${b}</small><span>${pct(a, b)}</span></p><div class="mt" aria-hidden="true"><i style="width:${wide(a, b)}"></i></div>${a < b ? `<button ${attr}>${sub}: ${b - a} ${go}</button>` : '<p class="dn">All done</p>'}</section>`;
+  const lv = [['full', 'has a photo and a label'], ['part', 'has a photo or a label, not both'], ['list', 'no photo or label yet']];
+  const years = [...new Set(cards.map(c => c.y))].sort((a, b) => a - b);
+  $('ds').innerHTML = `<div class="dg">
+    ${meter('Cards we have', H, cards.length, 'Still need', 'data-go="need"', '›')}
+    ${meter('Labelled, of the ones we have', lab, H, 'Need a label', 'data-go="nolabel"', '›')}
+    ${meter('Photographed, of the ones we have', pho, H, 'Need a photo', 'data-go="nophoto"', '›')}</div>
+  <section class="dm"><h3>How sure are we?</h3><p class="dn">Of the ${H} cards checked off, ${pct(n('full'), H)} are confirmed with both a photo and a label. The rest may only be checked off from a list.</p>
+    <div class="sb" aria-hidden="true">${lv.map(([k]) => n(k) ? `<i class="s-${k}" style="flex:${n(k)}"></i>` : '').join('')}</div>
+    ${lv.map(([k, d]) => `<button class="lv" data-go="${k}"><i class="s-${k}" aria-hidden="true"></i><span><b>${DASH[k][0]}</b><small>${d}</small></span><em>${n(k)} ›</em></button>`).join('')}</section>
+  <section class="dm"><h3>Cards we have, by year</h3>${years.map(y => { const a = cards.filter(c => c.y === y), g = a.filter(c => c.have).length;
+    return `<button class="yrow" data-yr="${esc(y)}" aria-label="${esc(y)}: ${g} of ${a.length}"><b>${esc(y)}</b><span class="mt"><i style="width:${wide(g, a.length)}"></i></span><em>${g} of ${a.length}</em></button>` }).join('')}</section>
+  <p class="note">Totals count the ${cards.length} cards on this site’s list, not every Ripken card ever made. A card counts as photographed once it has a front photo.</p>`;
+}
 const sortKey = c => [c.y, MAIN.has(c.s) ? 0 : 1, c.s, parseInt(String(c.n).replace(/\D/g, ''), 10) || 0, String(c.n)];
 function sortCards(a) { return a.sort((x, y) => { const p = sortKey(x), r = sortKey(y); for (let i = 0; i < p.length; i++) { if (p[i] < r[i]) return -1; if (p[i] > r[i]) return 1 } return 0 }) }
+
+/* ---------- Dad's checklist import (runs once, from a button) ----------
+   Only adds missing cards, checks off the ones Dad marked, and fills in missing links.
+   It never unchecks a card or touches notes and photos. */
+// Rows carry v: 2 if they came in the second batch (2000 and later), so anyone who already added the first batch is only offered the new ones.
+let dadRows = null, impBusy = false;
+const setKey = c => `${c.y}|${String(c.n).toLowerCase()}|${String(c.s || '').toLowerCase().replace(/topps|[^a-z0-9]/g, '')}`;
+function planImport() {
+  const byId = new Map(cards.map(c => [c.id, c])), byT = new Map(cards.filter(c => c.t).map(c => [c.t, c])), byKey = new Map(cards.map(c => [setKey(c), c]));
+  const ops = []; let add = 0, check = 0;
+  for (const { id, v, ...row } of dadRows) {
+    const c = byId.get(id) || (row.t && byT.get(row.t)) || byKey.get(setKey(row));
+    if (!c) { ops.push({ id, data: { ...row, note: '' } }); add++; continue }
+    const data = {};
+    if (row.have && !c.have) { data.have = true; check++ }
+    if (row.t && !c.t) data.t = row.t;
+    if (Object.keys(data).length) ops.push({ id: c.id, data });
+  }
+  return { ops, add, check };
+}
+async function loadImport() {
+  dadRows = null;
+  try { const done = await store.imported(); if (done >= DAD_V) return; const r = await fetch('dad-checklist.json', { cache: 'no-cache' }); if (r.ok) dadRows = (await r.json()).filter(x => (x.v || 1) > done); drawImport() } catch (e) { console.error(e) }
+}
+function drawImport() {
+  const el = $('imp'); if (!el || impBusy) return;
+  const p = dadRows && cards.length && tab === 'cards' ? planImport() : null;
+  el.hidden = !p || !p.ops.length; if (el.hidden) return;
+  el.innerHTML = `<h2>Dad’s checklist is ready to add</h2><p>Adds ${p.add} card${p.add === 1 ? '' : 's'} not here yet and checks off ${p.check} more already on the list. Notes, photos and cards already checked off stay as they are.</p>
+  <div class="row"><button class="btn" id="imp-ok">Add Dad’s checklist</button><button class="btn alt" id="imp-no">Not now</button></div>`;
+}
 
 /* ---------- card sheet ---------- */
 function linkFor(c) {
@@ -342,24 +469,27 @@ addEventListener('popstate', closeVideo);
 document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && $('vo').classList.contains('on') && history.state?.video) history.back() });
 function openSheet() { $('sheet').classList.add('on'); document.body.style.overflow = 'hidden' }
 function closeSheet() { $('sheet').classList.remove('on'); document.body.style.overflow = ''; open = null; adding = false; rmArm = false }
-async function showCard(id, keepNote) {
+async function showCard(id, keepNote, keepLabel) {
   const c = cards.find(x => x.id === id); if (!c) { closeSheet(); return }
   open = id; adding = false; openSheet();
   const when = c.at ? (c.at.toDate ? c.at.toDate() : new Date(c.at)) : null;
   $('box').innerHTML = `<h2 id="dt">${esc(c.y)} ${esc(c.s)} #${esc(c.n)}</h2><p class="sub">${esc(c.d)}</p>
   <button class="chk" id="ck" role="checkbox" aria-checked="${!!c.have}"><span>${c.have ? '✓' : ''}</span>We have this card</button>
-  <div class="pics">${['front', 'back'].map(s => `<div class="slot"><div class="ph0" id="ph-${s}">Loading…</div><button class="btn alt sm" data-up="${s}">Add ${s} photo</button></div>`).join('')}</div>
+  <div class="pics">${['front', 'back'].map(s => `<div class="slot"><div class="ph0" id="ph-${s}">Loading…</div><button class="btn sm" data-up="${s}" data-cam="1">Take ${s} photo</button><button class="btn alt sm" data-up="${s}">Choose a picture</button></div>`).join('')}</div>
   <input type="file" accept="image/*" id="fi" hidden>
   ${linkFor(c)}
+  <label for="lb-n">Label number</label><div class="lbl"><input class="f" id="lb-n" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="None yet" value="${esc(keepLabel ?? c.label ?? '')}">${c.label ? '' : `<button class="btn alt" id="lb-next">Use ${nextLabel()}</button>`}</div>
+  <p class="hint warn" id="lb-h" role="alert"></p>
   <label for="tx">Memory or note</label><textarea id="tx" placeholder="Where did we get it? What do you remember?">${esc(keepNote ?? c.note ?? '')}</textarea>
-  <div class="row"><button class="btn" id="ok">Save note</button><button class="btn alt" id="no">Close</button></div>
+  <div class="row"><button class="btn" id="ok">Save</button><button class="btn alt" id="no">Close</button></div>
   ${c.u ? `<div class="row"><button class="btn alt" id="rm">${rmArm ? 'Tap again to remove' : 'Remove this card'}</button></div>` : ''}
   ${c.by && when && !isNaN(when) ? `<p class="who">Last changed by ${esc(who(c.by))} · ${esc(when.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }))}</p>` : ''}`;
+  showLabelError(id);
   try {
     const p = await store.photos(id); if (open !== id) return;
     for (const s of ['front', 'back']) {
-      const el = $('ph-' + s), b = document.querySelector(`[data-up="${s}"]`);
-      if (isImg(p[s])) { const im = new Image(); im.src = p[s]; im.alt = `${s} of our card`; el.replaceWith(im); b.textContent = `Replace ${s}` }
+      const el = $('ph-' + s), b = document.querySelector(`[data-up="${s}"][data-cam]`);
+      if (isImg(p[s])) { const im = new Image(); im.src = p[s]; im.alt = `${s} of our card`; el.replaceWith(im); b.textContent = `Retake ${s}` }
       else el.textContent = `No ${s} photo yet`;
     }
   } catch (e) { ['front', 'back'].forEach(s => { const el = $('ph-' + s); if (el) el.textContent = 'Couldn’t load photo' }) }
@@ -407,7 +537,7 @@ function showAdd() {
 document.addEventListener('click', async e => {
   if (e.target.id === 'sheet') { closeSheet(); return }
   const t = e.target.closest('button'); if (!t) return;
-  if (t.dataset.f) { const f = t.dataset.f; if (f === 'topps' || f === 'other') scope = scope === f ? 'all' : f; else if (f === 'all') { scope = 'all'; view = 'all'; era = 'any' } else view = view === f ? 'all' : f; drawList(); return }
+  if (t.dataset.f) { const f = t.dataset.f; if (f === 'topps' || f === 'other') scope = scope === f ? 'all' : f; else if (f === 'all') { scope = 'all'; view = 'all'; era = 'any'; lbl = 'any' } else view = view === f ? 'all' : f; drawList(); return }
   if (t.dataset.tab) { showTab(t.dataset.tab); return }
   if (t.dataset.pick) { showPick(t.dataset.pick); return }
   if (t.dataset.pc) { const [k, id] = t.dataset.pc.split('|'); try { await store.savePick(k, id); closeSheet(); toast('Card picked') } catch (err) { toast('Couldn’t save — check your connection') } return }
@@ -421,16 +551,31 @@ document.addEventListener('click', async e => {
     try { const el = $('vo'); (el.requestFullscreen || el.webkitRequestFullscreen)?.call(el)?.catch?.(() => {}) } catch (err) {}
     $('vx').focus(); return }
   if (t.id === 'vx') { if (history.state?.video) history.back(); else closeVideo(); return }
-  if (t.dataset.yr) { q = t.dataset.yr; scope = 'all'; view = 'all'; era = 'any'; showTab('cards'); $('qs').value = q; drawList(); return }
+  if (t.dataset.yr) { q = t.dataset.yr; scope = 'all'; view = 'all'; era = 'any'; lbl = 'any'; showTab('cards'); $('qs').value = q; drawList(); return }
+  if (t.dataset.l) { const l = t.dataset.l; if (l === 'dup') { scope = 'all'; view = 'all'; era = 'any'; q = ''; $('qs').value = '' } lbl = l === 'dup-off' || l === 'off' || lbl === l ? 'any' : l; drawList(); return }
+  if (t.dataset.go) { const g = t.dataset.go; scope = 'all'; view = 'all'; era = 'any'; lbl = 'any'; q = ''; $('qs').value = ''; if (g === 'need') view = 'need'; else lbl = g; showTab('cards'); return }
   if (t.dataset.e) { era = era === t.dataset.e ? 'any' : t.dataset.e; drawList(); return }
+  if (t.id === 'imp-no') { dadRows = null; drawImport(); return }
+  if (t.id === 'imp-ok') {
+    if (impBusy) return; const { ops } = planImport(); impBusy = true; t.disabled = true; t.textContent = 'Adding…';
+    try { await store.runImport(ops); dadRows = null; toast('Dad’s checklist is in!') }
+    catch (err) { console.error(err); toast(/permission/i.test(String(err?.code || err)) ? 'This account isn’t allowed to make changes' : 'Couldn’t finish — tap the button to try again') }
+    impBusy = false; drawImport(); return
+  }
   if (t.id === 'addb') { showAdd(); return }
   if (t.dataset.id) { rmArm = false; showCard(t.dataset.id); return }
   if (t.id === 'no') { closeSheet(); return }
   const c = cards.find(x => x.id === open);
   try {
     if (t.id === 'ck' && c) { const v = !c.have; t.setAttribute('aria-checked', v); t.firstElementChild.textContent = v ? '✓' : ''; await store.save(c.id, { have: v }); toast(v ? 'Checked off!' : 'Unchecked'); return }
-    if (t.id === 'ok' && c) { await store.save(c.id, { note: $('tx').value.trim().slice(0, 2000) }); closeSheet(); toast('Note saved'); return }
-    if (t.dataset.up && c) { $('fi').dataset.side = t.dataset.up; $('fi').click(); return }
+    if (t.id === 'lb-next' && c) { $('lb-n').value = nextLabel(); showLabelError(c.id); return }
+    if (t.id === 'ok' && c) {
+      const label = labelOf($('lb-n').value), same = label === (c.label || '');
+      if (showLabelError(c.id) && !same) { $('lb-n').focus(); return }
+      const patch = { note: $('tx').value.trim().slice(0, 2000) }; if (!same) patch.label = label;
+      await store.save(c.id, patch); closeSheet(); toast('Saved'); return
+    }
+    if (t.dataset.up && c) { const fi = $('fi'); fi.dataset.side = t.dataset.up; if (t.dataset.cam) fi.setAttribute('capture', 'environment'); else fi.removeAttribute('capture'); fi.click(); return }
     if (t.id === 'rm' && c) { if (!rmArm) { rmArm = true; t.textContent = 'Tap again to remove'; return } await store.remove(c.id); closeSheet(); toast('Card removed'); return }
     if (t.id === 'a-ok') {
       const v = id => $(id).value.trim(), y = parseInt(v('a-y'), 10), n = v('a-n').replace(/^#/, ''), s = v('a-s'), h = $('a-h');
@@ -438,12 +583,13 @@ document.addEventListener('click', async e => {
       if (cards.some(x => x.y === y && x.s.toLowerCase() === s.toLowerCase() && String(x.n).toLowerCase() === n.toLowerCase())) { h.textContent = 'That card is already on the list.'; h.className = 'hint warn'; return }
       const p = parseT(v('a-t')), id = 'u-' + Date.now().toString(36);
       const row = { y, n, s: s.slice(0, 80), d: v('a-d').slice(0, 120) || 'Added card', have: false, note: '', u: true }; if (p) row.t = p.t;
-      await store.save(id, row); closeSheet(); scope = 'all'; view = 'all'; era = 'any'; q = ''; $('qs').value = ''; drawList(); toast('Card added');
+      await store.save(id, row); closeSheet(); scope = 'all'; view = 'all'; era = 'any'; lbl = 'any'; q = ''; $('qs').value = ''; drawList(); toast('Card added');
       setTimeout(() => document.querySelector(`[data-id="${id}"]`)?.scrollIntoView({ block: 'center' }), 300); return
     }
   } catch (err) { toast(/permission/i.test(String(err?.code || err)) ? 'This account isn’t allowed to make changes' : 'Couldn’t save — check your connection') }
 });
 document.addEventListener('input', e => {
+  if (e.target.id === 'lb-n') { showLabelError(open); return }
   if (e.target.id !== 'a-t') return; const p = parseT(e.target.value), h = $('a-h');
   if (!e.target.value.trim()) { h.textContent = ''; return }
   if (!p) { h.textContent = 'That doesn’t look like a Trading Card Database card link.'; h.className = 'hint warn'; return }
@@ -452,13 +598,13 @@ document.addEventListener('input', e => {
 });
 document.addEventListener('change', async e => {
   if (e.target.id !== 'fi' || !e.target.files[0]) return;
-  const id = open, side = e.target.dataset.side, f = e.target.files[0], b = document.querySelector(`[data-up="${side}"]`), note = $('tx')?.value;
+  const id = open, side = e.target.dataset.side, f = e.target.files[0], b = document.querySelector(`[data-up="${side}"]${e.target.hasAttribute('capture') ? '[data-cam]' : ':not([data-cam])'}`);
   if (b) { b.disabled = true; b.textContent = 'Saving photo…' }
   try {
     let full = await shrink(f, 1000, .75); if (full.length > 450000) full = await shrink(f, 760, .6);
     await store.savePhoto(id, side, full);
     if (side === 'front') await store.save(id, { thumb: await shrink(f, 180, .7) });
-    toast('Photo saved'); if (open === id) showCard(id, note);
+    toast('Photo saved'); if (open === id) showCard(id, $('tx')?.value, $('lb-n')?.value);
   } catch (err) { if (b) { b.disabled = false; b.textContent = 'Try again' } toast('Couldn’t save that photo') }
   e.target.value = '';
 });
@@ -472,11 +618,11 @@ async function start() {
     if (unwatch) { unwatch(); unwatch = null }
     me = u; closeSheet();
     if (!u) { cards = []; showLogin(loginMsg); loginMsg = ''; return }
-    shell(); drawList();
+    shell(); drawList(); loadImport();
     if (unpicks) unpicks(); unpicks = store.watchPicks(p => { picks = p || {}; if (tab === 'time') drawTimeline() });
     unwatch = store.watch(async list => {
       if (!list.length) { try { const seed = await (await fetch('cards.json')).json(); if (await store.seed(seed)) toast('Loaded the card list') } catch (e) { toast('Couldn’t load the card list') } return }
-      cards = sortCards(list); drawList(); if (tab === 'time') drawTimeline();
+      cards = sortCards(list); drawList(); drawImport(); if (tab === 'time') drawTimeline(); if (tab === 'dash') drawDash();
       if (open && !cards.some(c => c.id === open)) closeSheet();
     }, err => { if (/permission/i.test(String(err?.code || err))) { loginMsg = 'This account isn’t on the family list yet. Ask whoever set up the site to add your email to the rules.'; store.signOut() } });
   });

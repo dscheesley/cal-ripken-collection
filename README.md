@@ -129,6 +129,16 @@ screen with its own icon.
 
 ## Good to know
 
+- **Label numbers** match the 0001–2000 sticker roll. Open a card, tap
+  **Use 0001** (it offers the number after the highest one used) and **Save**.
+  To find a card by its label, search `0147` or `label 147`.
+  Use **Labelled** and **Not labelled** to see what's left. A number that is
+  already on another card shows an error and won't save.
+- **Dashboard** shows how much of the list you have, what still needs a label or
+  photo, and how many checked-off cards are confirmed with both. Tap a line to
+  see those cards.
+- **Taking photos:** open a card on your phone and tap **Take front photo** or
+  **Take back photo**. **Choose a picture** uses one already on the phone.
 - **Photos** are shrunk and stored in the database, so they don't need
   Firebase Storage, which needs a paid plan. The free plan's 1 GB of database
   space holds a few thousand card photos.
@@ -142,6 +152,11 @@ screen with its own icon.
   You can drop the folder on Netlify right away to see it on your phone.
   Demo mode doesn't work by double-clicking `index.html` on your computer.
   It has to be opened from a web address.
+- **Dad's checklist** (`public/dad-checklist.json`) is the old printed and
+  handwritten list, typed up and matched to Trading Card Database. After you
+  upload the new `public` folder, sign in and tap **Add Dad's checklist** once.
+  It adds missing cards and checks off the ones he marked. It never unchecks a
+  card or changes notes and photos. Any card it adds can be removed from its page.
 - **The card list** comes from collector checklists and isn't every Topps
   card ever made. Use **+ Add** on the site for anything missing. Card links
   go to Trading Card Database where known; otherwise they go to a
